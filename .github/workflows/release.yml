@@ -26,13 +26,13 @@ on:
 
 jobs:
   vst:
-    uses: 3dthc/mpc-vst-plugins/.github/workflows/vst-release.yml@c4bef5d35b009f0603cf2326c4ab425932628483
+    uses: 3dthc/mpc-vst-plugins/.github/workflows/vst-release.yml@0d75ca7c7b839bace3eaa5645bc37646894d49fe
     permissions: { contents: write }
     secrets: inherit   # optional Apple signing/notarization (mpc-vst-plugins docs/DESKTOP_VST3.md)
     with:
       tag: ob-xd-mpc-${{ inputs.version }}
       version: ${{ inputs.version }}
-      tools_ref: c4bef5d35b009f0603cf2326c4ab425932628483
+      tools_ref: 0d75ca7c7b839bace3eaa5645bc37646894d49fe
       vst_dir: vst
       build: '"$MPC_VST/tools/build_port.sh" vst/vst.json'
       extra: banks:banks
